@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台糖高雄停車場光電案｜十大提問 × 法規對照 × 實務建議</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-main: #0b1320;
+      --bg-card: #132238;
+      --bg-card-hover: #1b2e4b;
+      --bg-card-subtle: rgba(255, 255, 255, 0.03);
+      --border-subtle: #203554;
+      --border-focus: #38bdf8;
+      
+      --tai-green: #10b981;
+      --tai-green-dark: #047857;
+      --tai-green-light: #6ee7b7;
+      --king-blue: #0284c7;
+      --king-blue-light: #38bdf8;
+      --king-blue-dark: #0369a1;
+      
+      --accent-gold: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-amber: #f97316;
+      --accent-purple: #a855f7;
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Top Navigation Bar */
+    header.deck-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 19, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .badge-king {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(2, 132, 199, 0.4);
+    }
+    .badge-taisugar {
+      background: linear-gradient(135deg, #047857, #10b981);
+      color: #fff;
+    }
+
+    .deck-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 450px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.375rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-nav:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      border-color: var(--king-blue-light);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      width: 100%;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--tai-green), var(--king-blue-light));
+      transition: width 0.3s ease;
+    }
+
+    /* Main Slide Container */
+    main.deck-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1280px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.25s ease-out;
+      position: relative;
+      overflow-y: auto;
+      max-height: calc(100vh - 120px);
+    }
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header Components */
+    .slide-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+    .pill-red { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .pill-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .pill-green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill-blue { background: rgba(2, 132, 199, 0.15); color: #38bdf8; border: 1px solid rgba(2, 132, 199, 0.3); }
+
+    .slide-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .slide-title span.highlight {
+      color: var(--king-blue-light);
+    }
+    .slide-title span.tag-alert {
+      color: #f87171;
+    }
+
+    .urgency-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    /* Core Content Grid / Cards */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .grid-1-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 1.25rem;
+    }
+    .grid-2-1 {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* Card Designs */
+    .card {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      position: relative;
+    }
+    .card.highlight-blue {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: linear-gradient(180deg, rgba(2, 132, 199, 0.08) 0%, rgba(2, 132, 199, 0.02) 100%);
+    }
+    .card.highlight-green {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+    }
+    .card.highlight-amber {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.02) 100%);
+    }
+    .card.highlight-red {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(239, 68, 68, 0.02) 100%);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Text & Lists */
+    p.summary-text {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    ul.check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    ul.check-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    ul.check-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--tai-green);
+      font-weight: 900;
+    }
+    ul.check-list.list-warn li::before {
+      content: '⚠️';
+      font-size: 0.8rem;
+    }
+    ul.check-list.list-arrow li::before {
+      content: '→';
+      color: var(--king-blue-light);
+      font-weight: 900;
+    }
+
+    /* Law Quote Block */
+    .law-box {
+      background: rgba(15, 23, 42, 0.7);
+      border-left: 3px solid var(--king-blue-light);
+      padding: 0.85rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .law-title {
+      font-weight: 700;
+      color: var(--king-blue-light);
+      margin-bottom: 0.25rem;
+      font-size: 0.85rem;
+    }
+    .law-quote {
+      color: #94a3b8;
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    .deck-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+    }
+    table.deck-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    table.deck-table th {
+      background: rgba(30, 41, 59, 0.8);
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    table.deck-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      vertical-align: middle;
+    }
+    table.deck-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.deck-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Callout & Suggestion Box */
+    .suggestion-box {
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.12), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 0.65rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .suggestion-icon {
+      color: var(--king-blue-light);
+      background: rgba(2, 132, 199, 0.2);
+      padding: 0.4rem;
+      border-radius: 0.5rem;
+      display: flex;
+    }
+    .suggestion-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--king-blue-light);
+      margin-bottom: 0.15rem;
+      text-transform: uppercase;
+    }
+    .suggestion-text {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* Footer Navigation & Metadata */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .slide-number-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.25rem;
+    }
+
+    /* Bottom Control Bar */
+    .bottom-bar {
+      position: sticky;
+      bottom: 0;
+      background: rgba(11, 19, 32, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+    }
+
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-circle:hover {
+      background: var(--king-blue);
+      border-color: var(--king-blue-light);
+    }
+    .btn-circle:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .kbd-tip {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    kbd {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    /* Grid Overview Modal / Drawer */
+    #overviewModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+    #overviewModal.show {
+      display: block;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .overview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .overview-card:hover, .overview-card.active-card {
+      border-color: var(--king-blue-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+    }
+    .overview-card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text-main);
+    }
+    .overview-card-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Diagram Styles */
+    .svg-diagram-container {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .svg-diagram {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+    .tag-blue { background: rgba(2, 132, 199, 0.2); color: #38bdf8; border: 1px solid rgba(2, 132, 199, 0.4); }
+    .tag-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .tag-amber { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .tag-red { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4, .grid-1-2, .grid-2-1 {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 1.25rem;
+        max-height: none;
+      }
+      .deck-title {
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="deck-header">
+    <div class="brand-group">
+      <span class="logo-badge badge-taisugar">台糖業主報告</span>
+      <span class="logo-badge badge-king">進金生能源服務 6692</span>
+      <h1 class="deck-title">台糖高雄停車場光電案｜十大提問 × 法規對照 × 實務建議</h1>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-nav" onclick="toggleOverview()"><i data-lucide="grid"></i> 總覽選單</button>
+      <button class="btn-nav" onclick="toggleFullScreen()"><i data-lucide="maximize"></i> 全螢幕</button>
+      <button class="btn-nav" onclick="window.print()"><i data-lucide="printer"></i> 列印/PDF</button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill" style="width: 6.25%;"></div>
+  </div>
+
+  <!-- Slides Container -->
+  <main class="deck-container">
+
+    <!-- SLIDE 1: Cover -->
+    <article class="slide active" id="slide-1">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-blue">專案研討策略簡報</span>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">2026-08-26 ｜ 延續 8/14 研討會 ｜ 距離 11/28 招標公告倒數 3 個月</div>
+        </div>
+        <div class="urgency-badge" style="border-color: rgba(239, 68, 68, 0.4); color: #f87171;">
+          <i data-lucide="alert-triangle" size="16"></i> 4 大關鍵寫錯將重創實收權利金
+        </div>
+      </div>
+
+      <div class="slide-body" style="justify-content: center; text-align: left; padding: 1.5rem 0;">
+        <div style="max-width: 1000px;">
+          <h1 style="font-size: 2.6rem; font-weight: 900; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -0.03em;">
+            台糖高雄大型停車場光電案<br>
+            <span style="background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+              十大提問 × 法規對照 × 實務落點建議
+            </span>
+          </h1>
+          <p style="font-size: 1.15rem; color: #cbd5e1; margin-bottom: 2rem; line-height: 1.6;">
+            聚焦 <strong>明正停車場 (≒6 MW)</strong> 與 <strong>大型車輛停車場 (≒19 MW)</strong>，合計 <strong>25 MW</strong> 綠能車棚開發案。由進能服（6692）站在台糖零出資與收益極大化角度，為業主解構招標文件四大核心陷阱與六大技術落點。
+          </p>
+
+          <div class="grid-3" style="margin-bottom: 1.5rem;">
+            <div class="card highlight-blue">
+              <div class="card-title" style="color: var(--king-blue-light);"><i data-lucide="shield-check"></i> 簡報對象與團隊</div>
+              <p class="summary-text" style="font-size: 0.88rem; margin-top: 0.4rem;">
+                <strong>對象</strong>：台灣糖業股份有限公司 高雄分公司<br>
+                <strong>簡報</strong>：進金生能源服務股份有限公司 (6692)<br>
+                <strong>實績</strong>：累積 680 MW / 312 座案場 / TÜV AAA
+              </p>
+            </div>
+            <div class="card highlight-amber">
+              <div class="card-title" style="color: #fbbf24;"><i data-lucide="target"></i> 本次簡報使命</div>
+              <p class="summary-text" style="font-size: 0.88rem; margin-top: 0.4rem;">
+                8/14 研討會留下 6 項待定議題。距離 11/28 招標僅剩 90 天，提供明確法規依據與落點，<strong>避免條款寫定難以回頭</strong>。
+              </p>
+            </div>
+            <div class="card highlight-green">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="zap"></i> 零出資價值極大化</div>
+              <p class="summary-text" style="font-size: 0.88rem; margin-top: 0.4rem;">
+                透過 161 kV 升壓站兩案共用，並為台糖鎖定<strong>剩餘 25-75 MW 容量餘裕</strong>，升級為高雄算力/儲能長期電力平台。
+              </p>
+            </div>
+          </div>
+
+          <div class="suggestion-box">
+            <div class="suggestion-icon"><i data-lucide="flame"></i></div>
+            <div>
+              <div class="suggestion-title">進能服核心提醒（一句話）</div>
+              <div class="suggestion-text">
+                本案招標文件有四個地方寫錯了會直接打折台糖的實收權利金——<strong>採購法適用、租期 20 年、權利金基數定義、161 kV 升壓站分攤</strong>。其餘六題屬工程技術可解。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>台灣糖業 × 進金生能源服務 專案研討</span>
+        <span class="slide-number-badge">01 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 2: 10 Questions Matrix -->
+    <article class="slide" id="slide-2">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-blue">議題架構盤點</span>
+          <h2 class="slide-title">十大提問總覽與 <span class="highlight">急迫度矩陣</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="layers"></i> 4 題商業致命 ＋ 6 題技術解方</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="deck-table-wrapper">
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width: 8%;">編號</th>
+                <th style="width: 32%;">關鍵議題</th>
+                <th style="width: 32%;">主要法規依據</th>
+                <th style="width: 14%;">影響維度</th>
+                <th style="width: 14%;">急迫度判定</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: rgba(239, 68, 68, 0.05);">
+                <td><strong style="color: #f87171;">Q1</strong></td>
+                <td><strong>本案要不要走政府採購法？不走站得住腳嗎？</strong></td>
+                <td>政府採購法 §2、§3（非採購定義）</td>
+                <td>招商架構與彈性</td>
+                <td><span class="tag tag-red">🔴 招標前必須定案</span></td>
+              </tr>
+              <tr>
+                <td><strong>Q2</strong></td>
+                <td>停車場登記證與透水鋪面 10% 怎麼處理？</td>
+                <td>停車場法 §25、§28；高雄市公共停車場自治條例</td>
+                <td>基礎工法限制</td>
+                <td><span class="tag tag-amber">🟠 影響工法</span></td>
+              </tr>
+              <tr>
+                <td><strong>Q3</strong></td>
+                <td>「建蔽率 80%」到底怎麼算？加浪板成本？</td>
+                <td>免雜照標準 §5；再生能源發展條例 §17</td>
+                <td>用詞正名與法規</td>
+                <td><span class="tag tag-amber">🟠 用詞須正名</span></td>
+              </tr>
+              <tr style="background: rgba(239, 68, 68, 0.05);">
+                <td><strong style="color: #f87171;">Q4</strong></td>
+                <td><strong>棚架要多高？4.5 公尺夠不夠？</strong></td>
+                <td>免雜照標準 §5 但書（9m）；道安規則 §38</td>
+                <td>案場物理可行性</td>
+                <td><span class="tag tag-red">🔴 案子成立與否</span></td>
+              </tr>
+              <tr>
+                <td><strong>Q5</strong></td>
+                <td>出流管制一定要辦嗎？如何避免打折？</td>
+                <td>水利法 §83-7~10；出流管制審核辦法 §2</td>
+                <td>發電量與審查時程</td>
+                <td><span class="tag tag-red">🔴 影響發電量</span></td>
+              </tr>
+              <tr style="background: rgba(239, 68, 68, 0.05);">
+                <td><strong style="color: #f87171;">Q6</strong></td>
+                <td><strong>綠電賣給誰？權利金基數怎麼定？</strong></td>
+                <td>再生能源條例 §9-IV（躉售 vs CPPA 轉供）</td>
+                <td>台糖每度實收金額</td>
+                <td><span class="tag tag-red">🔴 直接決定台糖實收</span></td>
+              </tr>
+              <tr style="background: rgba(239, 68, 68, 0.05);">
+                <td><strong style="color: #f87171;">Q7</strong></td>
+                <td><strong>自然人連帶保證，有沒有更有效的做法？</strong></td>
+                <td>民法 §753-1（卸任免責）；公司法 §16</td>
+                <td>長約履約實質保障</td>
+                <td><span class="tag tag-red">🔴 台糖保障有缺口</span></td>
+              </tr>
+              <tr style="background: rgba(239, 68, 68, 0.05);">
+                <td><strong style="color: #f87171;">Q8</strong></td>
+                <td><strong>租期給 9 年還是 9+1？還是 20 年？</strong></td>
+                <td>台糖內規 vs 躉購/CPPA 20 年年限</td>
+                <td>專案融資與權利金</td>
+                <td><span class="tag tag-red">🔴 租期＝換取權利金</span></td>
+              </tr>
+              <tr>
+                <td><strong>Q9</strong></td>
+                <td>施工期間車輛安置與營收損失誰承擔？</td>
+                <td>停車場法 §25、§28；租賃契約機制</td>
+                <td>營運衝擊與補償</td>
+                <td><span class="tag tag-amber">🟡 契約可解</span></td>
+              </tr>
+              <tr style="background: rgba(239, 68, 68, 0.05);">
+                <td><strong style="color: #f87171;">Q10</strong></td>
+                <td><strong>161 kV 升壓站兩案共用可行嗎？成本誰出？</strong></td>
+                <td>台電併聯技術要點；輸電容量餘裕</td>
+                <td>初期投資與長期價值</td>
+                <td><span class="tag tag-red">🔴 不定案會影響報價</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>四大核心權利金題目：Q1、Q6、Q7/Q8、Q10 ｜ 進能服建議先行拍板</span>
+        <span class="slide-number-badge">02 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 3: Q1 Procurement Act -->
+    <article class="slide" id="slide-3">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-red">Q1 招商定位與法規</span>
+          <h2 class="slide-title">本案要不要走政府採購法？<span class="highlight">不走站得住腳嗎？</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="scale"></i> 結論：站得住腳，屬純出租收益</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left Column -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="book-open" style="color: var(--king-blue-light);"></i> 法理分析：中安案 vs 本案本質差異</div>
+            </div>
+            
+            <div class="deck-table-wrapper" style="margin-bottom: 0.75rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>比較項目</th>
+                    <th>中安停車場案（已招標）</th>
+                    <th style="color: var(--tai-green-light);">明正／大型車輛案（本案）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>主契約性質</strong></td>
+                    <td>委託廠商<strong>管理營運</strong>停車場</td>
+                    <td><strong style="color: var(--tai-green-light);">台糖自主經營</strong>停車場</td>
+                  </tr>
+                  <tr>
+                    <td><strong>金流方向</strong></td>
+                    <td>台糖<strong>支付</strong>委託管理費給廠商</td>
+                    <td><strong style="color: var(--tai-green-light);">廠商支付</strong>權利金予台糖</td>
+                  </tr>
+                  <tr>
+                    <td><strong>採購法 §2 該當性</strong></td>
+                    <td><span class="tag tag-amber">是（勞務之委任）</span></td>
+                    <td><span class="tag tag-green">否（非工程/財物/勞務）</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>光電部分定位</strong></td>
+                    <td>附約，隨主約走採購法</td>
+                    <td>純土地及設施使用權之<strong>招商租賃</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="law-box">
+              <div class="law-title">政府採購法第 2 條與第 3 條</div>
+              <div class="law-quote">「本法所稱採購，指工程之定作、財物之買受、定製、承租及勞務之委任或僱傭等。」機關辦理採購依本法。</div>
+              <div style="font-size: 0.8rem; color: #cbd5e1; margin-top: 0.3rem;">
+                → 台糖在本案是<strong>出租人/純收益方</strong>，非採購人，採購法四種態樣皆不該當。
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="card highlight-blue">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="check-circle-2" style="color: var(--king-blue-light);"></i> 進能服實務落點建議</div>
+            </div>
+            
+            <div style="margin-bottom: 0.75rem;">
+              <h4 style="font-size: 0.9rem; color: var(--tai-green-light); margin-bottom: 0.4rem;">不走採購法的實質優勢</h4>
+              <ul class="check-list">
+                <li><strong>契約彈性高</strong>：資格條件、履約條款可依個案量身協商，不受公定採購範本僵化拘束。</li>
+                <li><strong>擺脫停權連動</strong>：無採購法第 103 條停權效力之連動糾葛。</li>
+                <li><strong>爭議迅速解決</strong>：可約定<strong>「協商 → 爭議處理小組 → 仲裁」</strong>，時程遠快於申訴審議。</li>
+                <li><strong>擔保機制靈活</strong>：可導入銀行不可撤銷連帶保證與 Escrow 專戶，不受押保作業辦法限制。</li>
+              </ul>
+            </div>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.6rem;">
+              <h4 style="font-size: 0.9rem; color: #fbbf24; margin-bottom: 0.4rem;">合規與程序正當性防護</h4>
+              <ul class="check-list list-arrow">
+                <li>受<strong>國營事業管理法</strong>與台糖內控審計監督，建議採「公開招商公告 ＋ 評選委員會 ＋ 議價」。</li>
+                <li><strong>招標前預先取得台糖法務/稽核確認</strong>，並於招商文件首頁明示適用法規，防範事後爭端。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>法規依據：政府採購法 §2、§3、國營事業管理法 ｜ 進能服可提供非採購法契約架構建議書</span>
+        <span class="slide-number-badge">03 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 4: Q2 Parking Permit & Permeable Pavement -->
+    <article class="slide" id="slide-4">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-amber">Q2 執照與地質工法</span>
+          <h2 class="slide-title">停車場登記證與 <span class="highlight">透水鋪面 10% 限制</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="compass"></i> 限制：鋪面下一公尺不得有防水層</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: Law and Permit -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="file-badge" style="color: var(--king-blue-light);"></i> 登記證辦理與地方自治條例要求</div>
+            </div>
+            
+            <p class="summary-text" style="margin-bottom: 0.75rem;">
+              台糖自主經營停車場 → <strong>以台糖名義持有登記證</strong>，結構單純。但增設光電棚架將變動平面配置與車格，須依停車場法 §28 辦理變更報備。
+            </p>
+
+            <div class="law-box" style="border-left-color: #f59e0b;">
+              <div class="law-title" style="color: #fbbf24;">高雄市公共停車場管理自治條例（關鍵紅線）</div>
+              <div class="law-quote">
+                「新設供 50 輛以上或面積 1,500 m² 以上之平面路外公共停車場，應設 <strong>10% 以上透水鋪面</strong>，且<strong>鋪面下一公尺內不得含有防水材質</strong>。」
+              </div>
+            </div>
+
+            <div style="margin-top: 0.75rem; font-size: 0.88rem; color: #cbd5e1;">
+              <strong>⚠️ 隱藏風險</strong>：若採用大面積混凝土基礎或連續筏基，會直接被認定為地下 1m 內的「防水層」，導致自治條例違規而無法通過停車場審查！
+            </div>
+          </div>
+
+          <!-- Right: Foundation comparison & Diagrams -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="layers" style="color: #34d399;"></i> 三大光電基礎工法評估</div>
+            </div>
+
+            <div class="deck-table-wrapper" style="margin-bottom: 0.75rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>工法類型</th>
+                    <th>透水 1m 合規性</th>
+                    <th>施工與土地衝擊</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>螺旋樁 / 打入式鋼管樁</strong></td>
+                    <td><span class="tag tag-green">✅ 最佳 (首選)</span></td>
+                    <td>無混凝土面，透水面積保留 98% 以上，日後拆除無殘留</td>
+                  </tr>
+                  <tr>
+                    <td><strong>點狀獨立柱基</strong></td>
+                    <td><span class="tag tag-blue">✅ 可行</span></td>
+                    <td>局部點狀開挖，計算透水面積可達 10% 門檻</td>
+                  </tr>
+                  <tr>
+                    <td><strong>連續基礎 / 大面積筏基</strong></td>
+                    <td><span class="tag tag-red">❌ 高風險違規</span></td>
+                    <td>地下形成整片混凝土防水層，極易遭主管機關駁回</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="suggestion-box" style="padding: 0.65rem 0.9rem;">
+              <div class="suggestion-icon"><i data-lucide="check"></i></div>
+              <div>
+                <div class="suggestion-title">進能服建議招標條款寫法</div>
+                <div class="suggestion-text" style="font-size: 0.85rem;">
+                  1. 明定「維持 10% 透水鋪面」為得標廠商責任，投標須附工法說明與透水計算表。<br>
+                  2. 登記證變更列為<strong>共同義務</strong>：台糖名義送件，廠商負責繪圖與規費。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>法規：停車場法 §25、§28、高雄市公共停車場管理自治條例 ｜ 進能服具備大型螺旋樁車棚實績</span>
+        <span class="slide-number-badge">04 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 5: Q3 Building Coverage & Corrugated Roofing -->
+    <article class="slide" id="slide-5">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-amber">Q3 名詞定義與成本陷阱</span>
+          <h2 class="slide-title">「建蔽率 80%」正名與 <span class="highlight">加浪板隱藏代價</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="dollar-sign"></i> 浪板成本：25 MW 高達 1.5 億元</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: Terminology & Law -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="check-square" style="color: var(--king-blue-light);"></i> 招標用詞正名：非建築法建蔽率</div>
+            </div>
+            
+            <p class="summary-text" style="margin-bottom: 0.75rem;">
+              地面型免請領雜項執照光電設施，<strong>依法不辦建築執照，不生建築法上的「建蔽率」問題</strong>。招標文件所稱 80%，本質為<strong>「光電板水平投影覆蓋率上限」</strong>之商業約定。
+            </p>
+
+            <div class="law-box">
+              <div class="law-title">設置再生能源設施免請領雜項執照標準第 5 條</div>
+              <div class="law-quote">
+                - 頂蓋最大設置面積<strong>不得超出太陽光電發電設備之範圍</strong>。<br>
+                - 運轉維護設施之水平投影面積，<strong>不得超過整體水平投影面積之 30%</strong>。
+              </div>
+            </div>
+
+            <div style="margin-top: 0.85rem; padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 0.5rem;">
+              <h4 style="font-size: 0.85rem; color: var(--tai-green-light); margin-bottom: 0.25rem;">建議招標文件修改寫法：</h4>
+              <div style="font-size: 0.88rem; color: #e2e8f0; font-family: var(--font-mono);">
+                「光電板水平投影面積不得超過場地可利用面積之 80%」
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+                （並明確定義分母為全場面積或扣除通道/滯洪設施後之淨面積）
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Corrugated Sheet Impact -->
+          <div class="card highlight-red">
+            <div class="card-header">
+              <div class="card-title" style="color: #f87171;"><i data-lucide="alert-octagon"></i> ⚠️ 加裝浪板（防滴水）的雙重致命代價</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 0.5rem; padding: 0.85rem;">
+                <div style="font-weight: 700; color: #fca5a5; font-size: 0.9rem; margin-bottom: 0.25rem;">
+                  1. 法規風險：超出光電板即「喪失免雜照資格」
+                </div>
+                <div style="font-size: 0.85rem; color: #cbd5e1;">
+                  依免雜照標準 §5，浪板若為導水而延伸超出光電板邊界，主管機關將判定不合免雜照，<strong>強制要求申請雜項執照</strong>，進而觸發土地使用分區變更與建蔽率管制審查！
+                </div>
+              </div>
+
+              <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 0.5rem; padding: 0.85rem;">
+                <div style="font-weight: 700; color: #fde68a; font-size: 0.9rem; margin-bottom: 0.25rem;">
+                  2. 財務衝擊：25 MW 規模增加 1.5 億元 Capex
+                </div>
+                <div style="font-size: 0.85rem; color: #cbd5e1;">
+                  全場鋪設特製防水浪板成本約 <strong>600 萬元 / MW</strong>。以本案 25 MW 計算，總工程費暴增 <strong>1.5 億元</strong>，將迫使投標廠商大幅調降支付給台糖的權利金百分比！
+                </div>
+              </div>
+
+              <div class="suggestion-box" style="padding: 0.6rem 0.8rem;">
+                <div class="suggestion-icon"><i data-lucide="lightbulb"></i></div>
+                <div style="font-size: 0.85rem;">
+                  <strong>進能服建議</strong>：採用專利導水槽（水切工法）取代滿鋪浪板，既符合免雜照標準，又能省下上億工程成本以拉高權利金。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>法規依據：設置再生能源設施免請領雜項執照標準 §5 ｜ 導水槽工法可維持免雜照與高權利金</span>
+        <span class="slide-number-badge">05 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 6: Q4 Canopy Height Profile (SVG Diagram) -->
+    <article class="slide" id="slide-6">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-red">Q4 案場物理可行性</span>
+          <h2 class="slide-title">棚架要多高？<span class="highlight">4.5 公尺不夠，必須走 9 公尺核准路徑</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="maximize-2"></i> 總高需求：5.2 ~ 6.5 公尺</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-1-2">
+          <!-- Left: Calculation & Law -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="calculator" style="color: var(--king-blue-light);"></i> 車棚高度堆疊試算</div>
+            </div>
+
+            <div class="deck-table-wrapper" style="margin-bottom: 0.75rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>堆疊層次</th>
+                    <th>高度需求</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>貨櫃聯結車法定全高上限 (道安 §38)</td>
+                    <td><strong>3.80 m</strong></td>
+                  </tr>
+                  <tr>
+                    <td>安全作業裕度 (起伏/轉彎/吊卸)</td>
+                    <td>+0.50 ~ 0.70 m</td>
+                  </tr>
+                  <tr style="background: rgba(16, 185, 129, 0.1);">
+                    <td><strong>建議棚下淨高 (Clearance)</strong></td>
+                    <td><strong style="color: var(--tai-green-light);">4.30 ~ 4.50 m</strong></td>
+                  </tr>
+                  <tr>
+                    <td>主鋼樑深度 (大跨距桁架結構)</td>
+                    <td>+0.60 ~ 1.20 m</td>
+                  </tr>
+                  <tr>
+                    <td>光電模組厚度與傾角抬升</td>
+                    <td>+0.30 ~ 0.80 m</td>
+                  </tr>
+                  <tr style="background: rgba(239, 68, 68, 0.15);">
+                    <td><strong>推估棚架總高 (Total Height)</strong></td>
+                    <td><strong style="color: #f87171;">5.20 ~ 6.50 m</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="law-box" style="border-left-color: #ef4444;">
+              <div class="law-title" style="color: #f87171;">⚠️ 中安案致命條款借鏡</div>
+              <div class="law-quote">
+                中安契約載明「廠商不得申請雜照，須符合免雜照標準，否則契約終止」。若新案沿用又要求停大貨車，將造成合約自相矛盾！
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: SVG Visual Height Diagram -->
+          <div class="card highlight-blue" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="eye" style="color: var(--king-blue-light);"></i> 車棚高度與免雜照 9m 但書結構剖面圖</div>
+            </div>
+
+            <div class="svg-diagram-container">
+              <svg class="svg-diagram" viewBox="0 0 700 320" width="100%" height="280" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ground line -->
+                <rect x="40" y="270" width="620" height="8" fill="#475569" rx="4"/>
+                <text x="50" y="295" fill="#94a3b8" font-size="12" font-weight="bold">地面 (GL ±0.00)</text>
+
+                <!-- 4.5m limit line (dashed red) -->
+                <line x1="40" y1="140" x2="660" y2="140" stroke="#ef4444" stroke-dasharray="6,6" stroke-width="2"/>
+                <rect x="480" y="122" width="170" height="24" fill="#7f1d1d" rx="4"/>
+                <text x="490" y="138" fill="#fca5a5" font-size="11" font-weight="bold">一般免雜照上限 4.5m (突破!)</text>
+
+                <!-- 9.0m Approval limit line (dashed green) -->
+                <line x1="40" y1="30" x2="660" y2="30" stroke="#10b981" stroke-dasharray="6,6" stroke-width="2"/>
+                <rect x="440" y="12" width="210" height="24" fill="#064e3b" rx="4"/>
+                <text x="450" y="28" fill="#6ee7b7" font-size="11" font-weight="bold">經主管機關核准上限 9.0m (合法區間)</text>
+
+                <!-- Steel Columns -->
+                <rect x="140" y="90" width="18" height="180" fill="#334155" stroke="#0284c7" stroke-width="2" rx="2"/>
+                <rect x="420" y="90" width="18" height="180" fill="#334155" stroke="#0284c7" stroke-width="2" rx="2"/>
+
+                <!-- Steel Main Truss / Beam -->
+                <polygon points="120,90 460,70 460,95 120,115" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                <text x="250" y="105" fill="#38bdf8" font-size="11" font-weight="bold">鋼構主樑 (0.8~1.2m)</text>
+
+                <!-- Solar Panels on Top -->
+                <polygon points="100,75 480,52 480,60 100,83" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="150" y1="72" x2="150" y2="80" stroke="#38bdf8"/>
+                <line x1="220" y1="67" x2="220" y2="75" stroke="#38bdf8"/>
+                <line x1="290" y1="62" x2="290" y2="70" stroke="#38bdf8"/>
+                <line x1="360" y1="57" x2="360" y2="65" stroke="#38bdf8"/>
+                <line x1="430" y1="52" x2="430" y2="60" stroke="#38bdf8"/>
+                <text x="230" y="48" fill="#34d399" font-size="13" font-weight="bold">總高 5.5 ~ 6.5 公尺</text>
+
+                <!-- Truck Silhouette under Canopy -->
+                <!-- Truck Cab -->
+                <rect x="180" y="190" width="55" height="70" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5" rx="4"/>
+                <rect x="185" y="195" width="25" height="25" fill="#93c5fd" rx="2"/>
+                <!-- Container -->
+                <rect x="240" y="160" width="150" height="100" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.5" rx="3"/>
+                <text x="270" y="215" fill="#ffffff" font-size="13" font-weight="bold">貨櫃車 (3.8m)</text>
+                <!-- Wheels -->
+                <circle cx="200" cy="265" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="260" cy="265" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="365" cy="265" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="385" cy="265" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+
+                <!-- Height Dimension Lines -->
+                <!-- Truck Height 3.8m -->
+                <line x1="165" y1="270" x2="165" y2="160" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="95" y="220" fill="#fbbf24" font-size="11" font-weight="bold">車高 3.8m</text>
+
+                <!-- Clear Height 4.5m -->
+                <line x1="450" y1="270" x2="450" y2="140" stroke="#34d399" stroke-width="1.5"/>
+                <text x="455" y="210" fill="#34d399" font-size="11" font-weight="bold">淨高 4.5m</text>
+              </svg>
+            </div>
+
+            <div class="suggestion-box" style="padding: 0.6rem 0.85rem; margin-top: 0.5rem;">
+              <div class="suggestion-icon"><i data-lucide="file-check"></i></div>
+              <div style="font-size: 0.85rem;">
+                <strong>進能服落點建議</strong>：招標前先向能源署/高雄經發局調閱<strong>「中厝案 9m 免雜照核准文件」</strong>作為範本，並於招標文件明定由台糖與廠商共同申辦。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>法規依據：設置再生能源設施免請領雜項執照標準 §5（經目的事業主管機關核准者 9 公尺以下）</span>
+        <span class="slide-number-badge">06 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 7: Q5 Runoff Control Plan -->
+    <article class="slide" id="slide-7">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-red">Q5 水利法規與發電量</span>
+          <h2 class="slide-title">出流管制一定要辦嗎？<span class="highlight">力爭「免辦認定」省時護發電</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="waves"></i> 門檻：1 公頃以上停車場開發</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: Law and Rule -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="shield-alert" style="color: var(--king-blue-light);"></i> 水利法門檻與滯洪池衝擊</div>
+            </div>
+
+            <div class="law-box">
+              <div class="law-title">水利法 §83-7~10 與審核及免辦認定辦法 §2</div>
+              <div class="law-quote">
+                土地開發利用面積達 <strong>1 公頃以上</strong>（含停車場），應於開發前提出出流管制計畫書。
+              </div>
+            </div>
+
+            <div style="margin-top: 0.85rem; display: flex; flex-direction: column; gap: 0.6rem;">
+              <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); border-radius: 0.5rem; padding: 0.75rem;">
+                <div style="font-weight: 700; color: #fca5a5; font-size: 0.88rem; margin-bottom: 0.2rem;">
+                  ⚠️ 發電量實質衝擊（業界前車之鑑）
+                </div>
+                <div style="font-size: 0.84rem; color: #cbd5e1; line-height: 1.45;">
+                  若審查要求開挖地面滯洪池，且滯洪池佔用光電場區，將直接扣減鋪設面積。<strong>業界曾有同規模案場發電量打 85 折（減少 15% 權利金）的先例！</strong>
+                </div>
+              </div>
+
+              <div style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); border-radius: 0.5rem; padding: 0.75rem;">
+                <div style="font-weight: 700; color: #fde68a; font-size: 0.88rem; margin-bottom: 0.2rem;">
+                  ⏳ 審查期時程風險
+                </div>
+                <div style="font-size: 0.84rem; color: #cbd5e1;">
+                  出流管制計畫書通常審查耗時 <strong>3 ~ 6 個月</strong>，必須納入整體併網關鍵路徑（Critical Path）精準控管。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Strategy & King Energy Action -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="check-circle" style="color: #34d399;"></i> 進能服最佳解方：爭取免辦認定</div>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <h4 style="font-size: 0.9rem; color: var(--tai-green-light); margin-bottom: 0.4rem;">免辦認定的強大法理依據</h4>
+              <ul class="check-list">
+                <li>既有明正與大型車輛停車場<strong>現況已鋪設柏油／不透水鋪面</strong>。</li>
+                <li>上方架設高架光電棚架，<strong>並未增加地表逕流係數與逕流量</strong>（符合免辦認定辦法 §2 規定）。</li>
+                <li>檢具專業水保技師簽證，證明「開發未增加逕流量」，爭取主管機關核定免提計畫書。</li>
+              </ul>
+            </div>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.75rem;">
+              <h4 style="font-size: 0.9rem; color: #38bdf8; margin-bottom: 0.4rem;">招標文件配套建議</h4>
+              <ul class="check-list list-arrow">
+                <li>若仍須配置滯洪設施，招標文件應要求投標廠商採<strong>地下滯洪箱涵或邊界綠帶</strong>，嚴格禁止佔用光電投影區。</li>
+                <li><strong>進能服於 2026/10 可協助台糖取得水保技師預評意見</strong>，在招標前定錨法規風險。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>法規依據：水利法 §83-7~10、出流管制計畫書與規劃書審核監督及免辦認定辦法 ｜ 爭取免辦可省 3-6 個月</span>
+        <span class="slide-number-badge">07 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 8: Q6 Off-taker & Royalty Base Pitfalls -->
+    <article class="slide" id="slide-8">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-red">Q6 核心金流與定價機制</span>
+          <h2 class="slide-title">綠電賣給誰？<span class="highlight">權利金基數的三大陷阱與地板價</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="trending-up"></i> 轉供價差：5.5 元 vs 3.5 元 (+57%)</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: Price spread -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="coins" style="color: var(--king-blue-light);"></i> 售電路徑與市場合約價差（已查證）</div>
+            </div>
+
+            <div class="deck-table-wrapper" style="margin-bottom: 0.75rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>售電路徑</th>
+                    <th>單價水準</th>
+                    <th>備註與買方</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>躉購 (FIT) 地面型</strong></td>
+                    <td><strong>3.5037 元/度</strong></td>
+                    <td>115 年度經濟部上限公告費率</td>
+                  </tr>
+                  <tr>
+                    <td><strong>躉購 (FIT) 屋頂型 (≥500kW)</strong></td>
+                    <td>3.6236 元/度</td>
+                    <td>115 年度上限費率</td>
+                  </tr>
+                  <tr style="background: rgba(16, 185, 129, 0.15);">
+                    <td><strong style="color: var(--tai-green-light);">綠電轉供 (CPPA + T-REC)</strong></td>
+                    <td><strong style="color: var(--tai-green-light);">約 5.50 元/度</strong></td>
+                    <td><strong>台積電/科技業現行收購價 (兩年前 4.8 元)</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="law-box">
+              <div class="law-title">再生能源發展條例第 9 條第 4 項</div>
+              <div class="law-quote">
+                再生能源發電設備電能，除依電業法直供、轉供、自用及售予售電業外，應由公用售電業躉購。
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3 Pitfalls & Solution -->
+          <div class="card highlight-blue">
+            <div class="card-header">
+              <div class="card-title" style="color: var(--king-blue-light);"><i data-lucide="alert-triangle"></i> ⚠️ 招標文件權利金基數三大陷阱與改寫</div>
+            </div>
+
+            <div class="deck-table-wrapper" style="margin-bottom: 0.6rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>常見陷阱</th>
+                    <th>實質致命後果</th>
+                    <th style="color: var(--tai-green-light);">進能服建議正確條款</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>基數寫「台電電費單金額」</strong></td>
+                    <td>廠商走轉供賣科技業 → <strong>無台電電費單</strong> → 台糖收不到轉供溢價！</td>
+                    <td>改寫為「<strong>實際售電收入（不論躉售、轉供或直供）</strong>」</td>
+                  </tr>
+                  <tr>
+                    <td><strong>未設「地板價防護」</strong></td>
+                    <td>廠商低價轉供關係企業壓低基數 → 台糖受損</td>
+                    <td>加註「<strong>售電費率不得低於公告躉購費率，低於應無條件補足</strong>」</td>
+                  </tr>
+                  <tr>
+                    <td><strong>未強制提供佐證</strong></td>
+                    <td>難以查核實際售電收入</td>
+                    <td>按月提供<strong>售電合約、結算單與台電轉供對帳單</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="suggestion-box" style="padding: 0.65rem 0.85rem;">
+              <div class="suggestion-icon"><i data-lucide="gem"></i></div>
+              <div style="font-size: 0.85rem;">
+                <strong>進能服精闢策略</strong>：把權利金綁在<strong>更高轉供基數 (5.5元)</strong>，台糖實收暴增；且基數高時權利金百分比可適度彈性協商，共創雙贏。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>價差事實：轉供基數比躉售高 57% ｜ 中安案補充協議第二條已有地板價設計，建議直接沿用擴充</span>
+        <span class="slide-number-badge">08 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 9: Q7 Joint Liability Guarantee & Escrow -->
+    <article class="slide" id="slide-9">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-red">Q7 法律漏洞與履約保障</span>
+          <h2 class="slide-title">自然人連帶保證有效嗎？<span class="highlight">多層實質保障架構 (Escrow)</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="lock"></i> 漏洞：民法 §753-1 董監卸任免責</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: Legal Defect of Personal Guarantee -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" style="color: #f87171;"><i data-lucide="user-x"></i> 自然人保證在 20 年長約的法律漏洞</div>
+            </div>
+
+            <div class="law-box" style="border-left-color: #ef4444; margin-bottom: 0.75rem;">
+              <div class="law-title" style="color: #f87171;">民法第 753 條之 1（立法重大保障截斷）</div>
+              <div class="law-quote">
+                「因擔任法人董事、監察人或其他代表權人而為保證人者，<strong>僅就任職期間法人所生之債務負保證責任</strong>。」
+              </div>
+            </div>
+
+            <ul class="check-list list-warn" style="font-size: 0.88rem;">
+              <li><strong>長約人事更迭必發生</strong>：光電長約 9~20 年間，上市櫃公司負責人高機率更換。</li>
+              <li><strong>卸任後新違約免責</strong>：舊董監卸任後發生的違約債務，依法不再負責！</li>
+              <li><strong>公司法 §16 限制</strong>：公司除章程明定外不得為保證人（母公司作保受限）。</li>
+              <li><strong>中安條款缺口</strong>：雖要求變更代表人隨同公證，但「交接空窗期」與「卸任前責任截斷」仍無解。</li>
+            </ul>
+          </div>
+
+          <!-- Right: 6 Guarantee Instruments & Recommended Solution -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="shield-check"></i> 進能服推薦：實質多層保障組合</div>
+            </div>
+
+            <div class="deck-table-wrapper" style="margin-bottom: 0.75rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>工具</th>
+                    <th>實質效力與優點</th>
+                    <th>定位</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="background: rgba(16, 185, 129, 0.15);">
+                    <td><strong>① 銀行不可撤銷連帶保證函</strong></td>
+                    <td>金額明確、有效期隨約展延、不受人事變更影響</td>
+                    <td><span class="tag tag-green">主力 (首選)</span></td>
+                  </tr>
+                  <tr style="background: rgba(16, 185, 129, 0.15);">
+                    <td><strong>② 售電收入信託專戶 (Escrow)</strong></td>
+                    <td>售電金流直接由銀行扣付台糖權利金，優先受償</td>
+                    <td><span class="tag tag-green">主力 (首選)</span></td>
+                  </tr>
+                  <tr>
+                    <td>③ 履約保證保險單</td>
+                    <td>保險公司連帶保證，成本適中</td>
+                    <td><span class="tag tag-blue">補強</span></td>
+                  </tr>
+                  <tr>
+                    <td>④ 光電設備設定動產抵押予台糖</td>
+                    <td>違約時台糖具第一順位資產處分權</td>
+                    <td><span class="tag tag-blue">補強</span></td>
+                  </tr>
+                  <tr>
+                    <td>⑤ 自然人保證（<strong>限縮版</strong>）</td>
+                    <td>限於「故意、詐欺、不實文件」並設上限</td>
+                    <td><span class="tag tag-amber">威嚇輔助</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="suggestion-box" style="padding: 0.6rem 0.85rem;">
+              <div class="suggestion-icon"><i data-lucide="award"></i></div>
+              <div style="font-size: 0.85rem;">
+                <strong>核心策略</strong>：以 <strong>①銀行保證函 ＋ ②Escrow 專戶</strong> 為主，保障遠高於自然人一張紙，且大幅吸引優質上市櫃大廠競標！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>法規依據：民法 §753-1、公司法 §16 ｜ 進能服可協助設計標準 Escrow 權利金扣付機制</span>
+        <span class="slide-number-badge">09 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 10: Q8 Lease Term & Financing Linkage -->
+    <article class="slide" id="slide-10">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-red">Q8 財務模型與租期</span>
+          <h2 class="slide-title">租期給 9 年還是 9+1？<span class="highlight">「租期＝能向廠商換取的權利金」</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="calendar"></i> 躉購/CPPA 20 年 vs 租期 9 年</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: Mismatch Cascade -->
+          <div class="card highlight-red">
+            <div class="card-header">
+              <div class="card-title" style="color: #f87171;"><i data-lucide="git-merge"></i> ⚠️ 租期過短的致命連鎖反應</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0;">
+              <div style="background: rgba(15,23,42,0.8); padding: 0.5rem 0.75rem; border-radius: 0.4rem; font-size: 0.84rem; border-left: 3px solid #ef4444;">
+                <strong>1. 租期僅 9 年 4 個月</strong> (躉購契約 20 年 / 設備壽命 25 年)
+              </div>
+              <div style="text-align: center; color: var(--text-dim); font-size: 0.8rem;">↓ 銀行專案融資年限不得超過土地租約期間</div>
+              <div style="background: rgba(15,23,42,0.8); padding: 0.5rem 0.75rem; border-radius: 0.4rem; font-size: 0.84rem; border-left: 3px solid #f59e0b;">
+                <strong>2. 融資成數下降、融資年限縮短</strong>（廠商資金成本暴增）
+              </div>
+              <div style="text-align: center; color: var(--text-dim); font-size: 0.8rem;">↓ 廠商財務 IRR 門檻提高以涵蓋 9 年後的斷約風險</div>
+              <div style="background: rgba(15,23,42,0.8); padding: 0.5rem 0.75rem; border-radius: 0.4rem; font-size: 0.84rem; border-left: 3px solid #10b981;">
+                <strong>3. 廠商被迫大幅壓低權利金報價</strong>（台糖 20 年實收嚴重縮水）
+              </div>
+            </div>
+
+            <div style="font-size: 0.82rem; color: #94a3b8; margin-top: 0.4rem;">
+              *8/14 會議提及：過去曾有 9年11個月到期前不續租糾紛。<strong>短租期非但不能保護台糖，反而驅離優質廠商！</strong>
+            </div>
+          </div>
+
+          <!-- Right: 3 Lease Options -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="sliders"></i> 實務落點三方案評估</div>
+            </div>
+
+            <div class="deck-table-wrapper" style="margin-bottom: 0.75rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>方案</th>
+                    <th>契約租期設計</th>
+                    <th style="color: var(--tai-green-light);">台糖可換得之回報</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="background: rgba(16, 185, 129, 0.15);">
+                    <td><strong style="color: var(--tai-green-light);">方案 A (最佳)</strong></td>
+                    <td><strong>一次給足 20 年</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">完全對齊躉購/CPPA 長約</span></td>
+                    <td><strong style="color: var(--tai-green-light);">權利金百分比可要求最高！</strong><br><span style="font-size: 0.8rem;">銀行融資最優，台糖實收極大化</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>方案 B</strong></td>
+                    <td><strong>9 年 ＋ 9 年</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">續約為廠商單方選擇權</span></td>
+                    <td>權利金百分比中高，融資可採 9+9 條件核貸</td>
+                  </tr>
+                  <tr>
+                    <td><strong>方案 C</strong></td>
+                    <td>維持 9＋1 年<br><span style="font-size: 0.8rem; color: var(--text-muted);">但明定不續約殘值買回機制</span></td>
+                    <td>權利金中等，至少免除廠商灌入過多風險溢價</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="suggestion-box" style="padding: 0.6rem 0.85rem;">
+              <div class="suggestion-icon"><i data-lucide="check"></i></div>
+              <div style="font-size: 0.85rem;">
+                <strong>最不建議設計</strong>：9+1 年且續約須「雙方合意」且不續約自費拆除不補償。這會讓全體優質投標者採取最保守報價。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>光電投資回收期約 7-9 年 ｜ 給足 20 年租期是台糖換取市場最高權利金的王牌籌碼</span>
+        <span class="slide-number-badge">10 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 11: Q9 Construction Vehicles & Revenue Loss -->
+    <article class="slide" id="slide-11">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-amber">Q9 施工安置與營運</span>
+          <h2 class="slide-title">施工期間車輛安置與 <span class="highlight">營收損失誰承擔？</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="truck"></i> 解方：事前抵扣優於事後索賠</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: 3 Clarifications -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="help-circle" style="color: var(--king-blue-light);"></i> 施工前必須釐清的三大盲點</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+              <div style="background: rgba(255,255,255,0.03); padding: 0.65rem 0.85rem; border-radius: 0.4rem;">
+                <div style="font-weight: 700; color: #38bdf8; font-size: 0.88rem; margin-bottom: 0.2rem;">
+                  1. 臨時停車場的法律定性
+                </div>
+                <div style="font-size: 0.84rem; color: #cbd5e1;">
+                  台糖提議鄰近閒置地分批安置（每批 150-200 台車）。若對外收費需領登記證；若僅供原承租戶暫置，應先向高雄市交通局函詢確認使用分區容許性。
+                </div>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.03); padding: 0.65rem 0.85rem; border-radius: 0.4rem;">
+                <div style="font-weight: 700; color: #fbbf24; font-size: 0.88rem; margin-bottom: 0.2rem;">
+                  2. 原停車場車格數動態變更
+                </div>
+                <div style="font-size: 0.84rem; color: #cbd5e1;">
+                  分批施工期間車格減少，應依停車場法 §28 辦理變更報備，防範交通局動態稽查風險。
+                </div>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.03); padding: 0.65rem 0.85rem; border-radius: 0.4rem;">
+                <div style="font-weight: 700; color: #f87171; font-size: 0.88rem; margin-bottom: 0.2rem;">
+                  3. 台糖自主經營的營收歸屬
+                </div>
+                <div style="font-size: 0.84rem; color: #cbd5e1;">
+                  停車場營收歸台糖。施工期車格減少造成的營收短少，若要求廠商補償，須有精確且爭議最小的扣抵公式。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Offset Mechanism -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="dollar-sign"></i> 營收短少機制：事前抵扣模型</div>
+            </div>
+
+            <div class="deck-table-wrapper" style="margin-bottom: 0.75rem;">
+              <table class="deck-table">
+                <thead>
+                  <tr>
+                    <th>處理模式</th>
+                    <th>運作機制</th>
+                    <th>評估</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="background: rgba(16, 185, 129, 0.15);">
+                    <td><strong style="color: var(--tai-green-light);">建置期權利金寬限 (首選)</strong></td>
+                    <td>併網正式送電前不計收光電權利金，作為施工期車格縮減補償</td>
+                    <td><span class="tag tag-green">最乾淨零爭端</span></td>
+                  </tr>
+                  <tr style="background: rgba(16, 185, 129, 0.15);">
+                    <td><strong style="color: var(--tai-green-light);">營收差額抵扣</strong></td>
+                    <td>施工期與歷史同期營收之差額，自廠商首期權利金中直接扣抵</td>
+                    <td><span class="tag tag-green">金額明確無訴訟</span></td>
+                  </tr>
+                  <tr>
+                    <td>事後實際索賠</td>
+                    <td>台糖事後舉證損失向廠商求償</td>
+                    <td><span class="tag tag-red">❌ 舉證困難爭議大</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="suggestion-box" style="padding: 0.65rem 0.85rem;">
+              <div class="suggestion-icon"><i data-lucide="tag"></i></div>
+              <div style="font-size: 0.85rem;">
+                <strong>招標文件關鍵提示</strong>：臨時停車場土地租金（8/14 已定由廠商承租），務必在<strong>招標文件中預先揭露計價標準</strong>，避免廠商抓高風險預算而拉低權利金。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>法規：停車場法 §25、§28 ｜ 與其設計事後索賠，不如設計事前抵扣</span>
+        <span class="slide-number-badge">11 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 12: Q10 161kV Substation & Power Platform (SVG Diagram) -->
+    <article class="slide" id="slide-12">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-red">Q10 重電技術與長期資產</span>
+          <h2 class="slide-title">161 kV 升壓站兩案共用可行嗎？<span class="highlight">打造台糖高雄長期電力平台</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="zap"></i> 合計 25 MW ｜ 拱位餘裕 25~75 MW</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-1">
+          <!-- Left: 161kV Architecture SVG -->
+          <div class="card highlight-blue">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="share-2" style="color: var(--king-blue-light);"></i> 161 kV 升壓站與電力平台拓撲圖</div>
+            </div>
+
+            <div class="svg-diagram-container">
+              <svg class="svg-diagram" viewBox="0 0 650 260" width="100%" height="230" xmlns="http://www.w3.org/2000/svg">
+                <!-- Mingzheng Solar -->
+                <rect x="20" y="30" width="130" height="70" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="6"/>
+                <text x="35" y="55" fill="#38bdf8" font-size="12" font-weight="bold">明正停車場</text>
+                <text x="35" y="75" fill="#94a3b8" font-size="11">容量 ≒ 6 MW</text>
+                <text x="35" y="90" fill="#64748b" font-size="10">22.8 kV 集電線路</text>
+
+                <!-- Large Vehicle Solar -->
+                <rect x="20" y="140" width="130" height="70" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="6"/>
+                <text x="35" y="165" fill="#38bdf8" font-size="12" font-weight="bold">大型車輛停車場</text>
+                <text x="35" y="185" fill="#38bdf8" font-size="11" font-weight="bold">容量 ≒ 19 MW</text>
+                <text x="35" y="200" fill="#f87171" font-size="10">必須 161 kV 併網</text>
+
+                <!-- 161kV Shared Substation -->
+                <rect x="220" y="20" width="200" height="200" fill="#0f172a" stroke="#10b981" stroke-width="2.5" rx="8"/>
+                <rect x="235" y="35" width="170" height="28" fill="#064e3b" rx="4"/>
+                <text x="245" y="54" fill="#6ee7b7" font-size="12" font-weight="bold">共用 161 kV 升壓站 (GIS)</text>
+                <text x="235" y="80" fill="#94a3b8" font-size="10">用地：500~700 m² (台糖出地)</text>
+                
+                <!-- Shared Capacity Bars -->
+                <rect x="235" y="95" width="170" height="35" fill="#1e293b" stroke="#334155" rx="4"/>
+                <rect x="235" y="95" width="55" height="35" fill="#0284c7" rx="3"/>
+                <text x="240" y="117" fill="#ffffff" font-size="10" font-weight="bold">25 MW (本案)</text>
+                <text x="298" y="117" fill="#34d399" font-size="10" font-weight="bold">+25~75 MW 擴充餘裕</text>
+
+                <!-- Expansion Platform -->
+                <rect x="235" y="140" width="170" height="70" fill="rgba(245, 158, 11, 0.1)" stroke="#f59e0b" stroke-dasharray="4,4" rx="4"/>
+                <text x="245" y="160" fill="#fbbf24" font-size="11" font-weight="bold">💡 台糖未來電力平台擴充</text>
+                <text x="245" y="178" fill="#cbd5e1" font-size="10">• AI 算力中心 (AIDC)</text>
+                <text x="245" y="193" fill="#cbd5e1" font-size="10">• 表前儲能 (E-dReg) / 超充站</text>
+
+                <!-- Arrows from Solar to Substation -->
+                <path d="M 150 65 L 220 65" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                <path d="M 150 175 L 220 175" stroke="#38bdf8" stroke-width="2" fill="none"/>
+
+                <!-- Underground Tunnel (Shielding) -->
+                <path d="M 420 120 L 510 120" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6,3" fill="none"/>
+                <text x="430" y="110" fill="#fbbf24" font-size="9" font-weight="bold">淺盾 3m 下</text>
+
+                <!-- Taipower Substation -->
+                <rect x="510" y="70" width="120" height="100" fill="#1e293b" stroke="#f59e0b" stroke-width="2" rx="6"/>
+                <text x="525" y="105" fill="#f59e0b" font-size="12" font-weight="bold">台電變電所</text>
+                <text x="525" y="125" fill="#cbd5e1" font-size="11">161 kV 拱位</text>
+                <text x="525" y="145" fill="#94a3b8" font-size="10">總容量 50~100 MW</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: RFP Scheme Selection -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="file-text" style="color: var(--king-blue-light);"></i> 招標機制設計建議</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+              <div style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 0.4rem; padding: 0.65rem;">
+                <div style="font-weight: 700; color: #6ee7b7; font-size: 0.88rem;">方案 A：兩案包裹招標（最單純）</div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">由單一得標廠商統籌建置 25 MW 升壓站，無分攤爭議，工程介面完全整合。</div>
+              </div>
+
+              <div style="background: rgba(2,132,199,0.1); border: 1px solid rgba(2,132,199,0.3); border-radius: 0.4rem; padding: 0.65rem;">
+                <div style="font-weight: 700; color: #38bdf8; font-size: 0.88rem;">方案 C：先建後補償公式（分開招標）</div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">第一案建置，第二案依「容量比例（6:19）補償」。招標文件須預先載明公式。</div>
+              </div>
+
+              <div class="suggestion-box" style="padding: 0.55rem 0.75rem; margin-top: 0.2rem;">
+                <div class="suggestion-icon"><i data-lucide="lightbulb"></i></div>
+                <div style="font-size: 0.82rem;">
+                  <strong>升壓站選址原則</strong>：盡量靠近台電變電所，縮短 3m 淺盾穿越距離，大幅降低土建開挖與抗爭風險。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>台電實務：>20 MW 必須併入 161 kV 輸電系統 ｜ 一次投資建立台糖高雄長遠電力平台</span>
+        <span class="slide-number-badge">12 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 13: Appendix A Law Table -->
+    <article class="slide" id="slide-13">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-blue">附錄 A</span>
+          <h2 class="slide-title">法規依據與 <span class="highlight">條號重點速查表</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="book"></i> 10 大主題法規清單</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="deck-table-wrapper">
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width: 15%;">議題領域</th>
+                <th style="width: 25%;">法規名稱</th>
+                <th style="width: 15%;">關鍵條號</th>
+                <th style="width: 45%;">法條核心重點與實務意涵</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>採購法適用</strong></td>
+                <td>政府採購法</td>
+                <td>§2、§3</td>
+                <td>採購＝工程定作、財物買受/定製/承租、勞務委任。本案純收權利金不適用。</td>
+              </tr>
+              <tr>
+                <td><strong>停車場登記</strong></td>
+                <td>停車場法</td>
+                <td>§25、§28</td>
+                <td>領得登記證始得營業；變更組織、名稱、停車位動態須 1 個月前報備。</td>
+              </tr>
+              <tr>
+                <td><strong>透水鋪面要求</strong></td>
+                <td>高雄市公共停車場管理自治條例</td>
+                <td>全條文</td>
+                <td>面積 1,500 m² 以上應設 10% 以上透水鋪面，<strong>鋪面下 1m 內不得含防水材質</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>免雜項執照</strong></td>
+                <td>再生能源發展條例</td>
+                <td>§17</td>
+                <td>授權訂定免雜照規模與標準，未達規模者免依建築法請領雜照。</td>
+              </tr>
+              <tr>
+                <td><strong>高度與頂蓋</strong></td>
+                <td>設置再生能源設施免請領雜項執照標準</td>
+                <td>§5</td>
+                <td>地面 4.5m 以下免雜照；<strong>目的事業主管機關核准者 9m 以下</strong>；頂蓋不得超出版範圍。</td>
+              </tr>
+              <tr>
+                <td><strong>車輛法定高度</strong></td>
+                <td>道路交通安全規則</td>
+                <td>§38</td>
+                <td>大型車輛全高上限 3.8m（混凝土輸送車 4.0m、消防車 4.2m）。</td>
+              </tr>
+              <tr>
+                <td><strong>出流管制</strong></td>
+                <td>水利法及出流管制審核辦法</td>
+                <td>§83-7~10 / §2</td>
+                <td>土地開發 1 公頃以上須提出流管制計畫書；既有不透水未增逕流可申請<strong>免辦認定</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>售電與躉購</strong></td>
+                <td>再生能源發展條例</td>
+                <td>§9-IV</td>
+                <td>可直供、轉供、自用、售予售電業（CPPA 約 5.5 元）或公用售電業躉購（FIT 3.5 元）。</td>
+              </tr>
+              <tr>
+                <td><strong>董監保證責任</strong></td>
+                <td>民法</td>
+                <td>§753-1</td>
+                <td>因法人職務作保者，<strong>僅就任職期間所生債務負責</strong>（卸任後新債務免責）。</td>
+              </tr>
+              <tr>
+                <td><strong>公司作保限制</strong></td>
+                <td>公司法</td>
+                <td>§16</td>
+                <td>公司除法律或章程另有規定外，不得為任何保證人。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>全案法規合規基準 ｜ 進金生能源服務 6692 法務工程團隊彙整</span>
+        <span class="slide-number-badge">13 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 14: Appendix B Key Numbers & Sensitivity -->
+    <article class="slide" id="slide-14">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-blue">附錄 B</span>
+          <h2 class="slide-title">關鍵數字速查與 <span class="highlight">成本敏感度分析</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="bar-chart-3"></i> 25 MW 財務模型輸入基準</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <!-- Card 1: Sites Capacity -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="pie-chart" style="color: var(--king-blue-light);"></i> 案場規模聚落</div>
+            </div>
+            <div class="deck-table-wrapper">
+              <table class="deck-table" style="font-size: 0.82rem;">
+                <thead><tr><th>案場</th><th>容量</th><th>狀態</th></tr></thead>
+                <tbody>
+                  <tr><td>中厝停車場</td><td>9,999 kW</td><td>已完工營運</td></tr>
+                  <tr><td>中安停車場</td><td>≒6 MW</td><td>已招標</td></tr>
+                  <tr style="background: rgba(2,132,199,0.1);"><td><strong>明正停車場</strong></td><td><strong>≒6 MW</strong></td><td><strong>本次新案</strong></td></tr>
+                  <tr style="background: rgba(2,132,199,0.1);"><td><strong>大型車輛場</strong></td><td><strong>≒19 MW</strong></td><td><strong>本次新案</strong></td></tr>
+                  <tr style="background: rgba(16,185,129,0.15);"><td><strong>高雄合計</strong></td><td><strong style="color: var(--tai-green-light);">約 41 MW</strong></td><td><strong>旗艦聚落</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Card 2: Zhongcuo Benchmark -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="zap"></i> 中厝案實績基準 (輸入參數)</div>
+            </div>
+            <div class="deck-table-wrapper">
+              <table class="deck-table" style="font-size: 0.82rem;">
+                <thead><tr><th>指標</th><th>數值</th><th>來源</th></tr></thead>
+                <tbody>
+                  <tr><td>建置容量</td><td>9,999.9 kW</td><td>台糖官網</td></tr>
+                  <tr><td>年發電量</td><td>1,390 萬度</td><td>台糖官網</td></tr>
+                  <tr style="background: rgba(16,185,129,0.2);"><td><strong>單位年發電量</strong></td><td><strong style="color: var(--tai-green-light);">1,390 度/kWp</strong></td><td>實際推算</td></tr>
+                  <tr><td>平均日發電</td><td>3.81 度/kW</td><td>實績數據</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 0.4rem;">
+              *提醒：中安保證發電量 1,250 對比中厝 1,390 僅 11% 緩衝，若因航道/眩光調角度將吃掉緩衝，應設法令下修條款。
+            </div>
+          </div>
+
+          <!-- Card 3: Capex Sensitivity -->
+          <div class="card highlight-amber">
+            <div class="card-header">
+              <div class="card-title" style="color: #fbbf24;"><i data-lucide="alert-circle"></i> 成本敏感項 (25 MW)</div>
+            </div>
+            <div class="deck-table-wrapper">
+              <table class="deck-table" style="font-size: 0.82rem;">
+                <thead><tr><th>項目</th><th>單價</th><th>25 MW 總額</th></tr></thead>
+                <tbody>
+                  <tr style="color: #fca5a5;"><td>浪板(完全防漏)</td><td>600 萬/MW</td><td><strong>1.5 億元</strong></td></tr>
+                  <tr><td>防眩光特殊背板</td><td>1,000 元/kW</td><td><strong>2,500 萬元</strong></td></tr>
+                  <tr><td>161kV 開關站</td><td>500~700 m²</td><td>台糖出地</td></tr>
+                  <tr style="color: #fde68a;"><td><strong>主設備交期</strong></td><td><strong>18~24 個月</strong></td><td><strong>AI 排擠</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 0.4rem;">
+              *提醒：3 年併網期扣除交期僅剩 12~18 個月施工，期限起算點建議改為「取得施工許可日」。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>財務模型與工程參數基準 ｜ 進金生能源服務 6692</span>
+        <span class="slide-number-badge">14 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 15: Appendix C Outstanding Items & Action Plan -->
+    <article class="slide" id="slide-15">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-blue">附錄 C</span>
+          <h2 class="slide-title">雙方待確認事項與 <span class="highlight">進能服 9~10 月支援時程</span></h2>
+        </div>
+        <div class="urgency-badge"><i data-lucide="calendar-check"></i> 倒數 90 天協同作戰</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: Taisugar Checklist -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="clipboard-list" style="color: var(--king-blue-light);"></i> 台糖方招標前待確認事項</div>
+            </div>
+            <ul class="check-list list-arrow" style="font-size: 0.83rem;">
+              <li><strong>確切地號與面積</strong>：確認明正與大型車場地籍界址與現況車格。</li>
+              <li><strong>採購法定調</strong>：確認採「非採購法招商租賃」程序（Q1）。</li>
+              <li><strong>租期政策定案</strong>：確認給足 20 年或 9+9 年單方選擇權（Q8）。</li>
+              <li><strong>權利金基數與地板價</strong>：定義實際售電收入並設 FIT 地板價（Q6）。</li>
+              <li><strong>終止條款檢討</strong>：避免沿用中安「政策因素 3 個月無償終止」破壞融資。</li>
+              <li><strong>161 kV 升壓站土地與分攤機制</strong>：確定兩案包裹招標或補償公式（Q10）。</li>
+              <li><strong>中厝案 9m 高度核准文件</strong>：提供作為本案申請範本（Q4）。</li>
+            </ul>
+          </div>
+
+          <!-- Right: King Energy Support Deliverables -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="hammer" style="color: #34d399;"></i> 進能服可免費協助提供之技術資源</div>
+            </div>
+            <div class="deck-table-wrapper">
+              <table class="deck-table" style="font-size: 0.82rem;">
+                <thead><tr><th>預計時程</th><th>進能服交付支援項目</th><th>對應議題</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>2026/09</strong></td>
+                    <td>「非政府採購法版本」招商契約架構建議書</td>
+                    <td>Q1 採購法</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2026/09</strong></td>
+                    <td>銀行不可撤銷連帶保證 ＋ Escrow 專戶合約條款範本</td>
+                    <td>Q7 履約保障</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2026/09</strong></td>
+                    <td>台電高雄區處 161 kV 拱位容量與選址初步評估意見</td>
+                    <td>Q10 升壓站</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2026/09</strong></td>
+                    <td>中厝案場實測數據（滴水、眩光、衰減、走道現況）</td>
+                    <td>Q3/Q4/附錄B</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2026/10</strong></td>
+                    <td>出流管制「免辦認定」專業水保技師預評意見</td>
+                    <td>Q5 出流管制</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2026/10</strong></td>
+                    <td>科技業買方（綠電 CPPA）收購意向價市場回饋</td>
+                    <td>Q6 權利金基數</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>目標：2026/11/28 順利發佈最優化招標公告 ｜ 進金生能源服務 6692</span>
+        <span class="slide-number-badge">15 / 16</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 16: Conclusion & King Energy Profile -->
+    <article class="slide" id="slide-16">
+      <div class="slide-top-bar">
+        <div>
+          <span class="topic-pill pill-green">結語與夥伴承諾</span>
+          <h2 class="slide-title">攜手台糖 極大化 25 MW 與 <span class="highlight">161 kV 拱位長期價值</span></h2>
+        </div>
+        <div class="urgency-badge" style="border-color: rgba(16,185,129,0.4); color: #34d399;"><i data-lucide="award"></i> 專業 EPC / O&M 夥伴</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: 3 Structural improvements & 4 Decisions -->
+          <div class="card highlight-blue">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="check-circle" style="color: var(--king-blue-light);"></i> 本案相較中安案之三大結構性優勢</div>
+            </div>
+            
+            <ul class="check-list" style="margin-bottom: 1rem;">
+              <li><strong>台糖自主經營停車場</strong>：免去委外停車場營運商的績效與管理糾葛。</li>
+              <li><strong>光電純招商租賃</strong>：吸引具備雄厚資金與重電技術的真正光電專業大廠。</li>
+              <li><strong>權利金彈性定價</strong>：擺脫躉售死板限制，打開封閉式收益天花板。</li>
+            </ul>
+
+            <div class="suggestion-box" style="padding: 0.75rem 1rem;">
+              <div class="suggestion-icon"><i data-lucide="zap"></i></div>
+              <div style="font-size: 0.85rem;">
+                <strong>關鍵在於 4 大核心決策</strong>：採購法定調、租期 20 年、轉供基數地板價、161 kV 升壓站機制——一旦寫入 11/28 招標文件即難以回頭！
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: King Energy Credentials -->
+          <div class="card highlight-green">
+            <div class="card-header">
+              <div class="card-title" style="color: #34d399;"><i data-lucide="shield" style="color: #34d399;"></i> 進金生能源服務股份有限公司（6692）</div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 0.75rem;">
+              <div style="background: rgba(15,23,42,0.6); padding: 0.75rem; border-radius: 0.5rem; text-align: center;">
+                <div style="font-size: 1.4rem; font-weight: 900; color: #38bdf8;">680+ MW</div>
+                <div style="font-size: 0.75rem; color: #94a3b8;">累積建置容量 / 312 座案場</div>
+              </div>
+              <div style="background: rgba(15,23,42,0.6); padding: 0.75rem; border-radius: 0.5rem; text-align: center;">
+                <div style="font-size: 1.4rem; font-weight: 900; color: #34d399;">5.88 億</div>
+                <div style="font-size: 0.75rem; color: #94a3b8;">實收資本額 (股票代號 6692)</div>
+              </div>
+            </div>
+
+            <ul class="check-list" style="font-size: 0.84rem; margin-bottom: 0.85rem;">
+              <li><strong>公共工程金質獎團隊</strong>：2020 年起榮獲行政院金質獎特優與優等肯定。</li>
+              <li><strong>TÜV Rheinland AAA 認證</strong>：全台首家通過德國萊因最高等級維運認證。</li>
+              <li><strong>重電與特高壓實績</strong>：具備 161 kV 升壓站規劃、出流管制與大跨距車棚工程實力。</li>
+            </ul>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.6rem; font-size: 0.82rem; color: #cbd5e1;">
+              <strong>專案聯繫窗口</strong>：蔡宛真 經理<br>
+              電話：07-3347879 #3213 ｜ 手機：0963-091540<br>
+              Email：janetsai@acmepointes.com
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>感謝台糖長官聆聽 ｜ 敬請指教與交流討論 ｜ 文件版本 v1.0 (2026-08-26)</span>
+        <span class="slide-number-badge">16 / 16</span>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Bottom Control Bar -->
+  <footer class="bottom-bar">
+    <div class="nav-btn-group">
+      <button class="btn-circle" id="btnPrev" onclick="navigateSlide(-1)" title="上一張 (←)"><i data-lucide="chevron-left"></i></button>
+      <button class="btn-circle" id="btnNext" onclick="navigateSlide(1)" title="下一張 (→)"><i data-lucide="chevron-right"></i></button>
+      <span style="font-size: 0.85rem; font-family: var(--font-mono); margin-left: 0.5rem; color: var(--text-muted);" id="slideCounterText">01 / 16</span>
+    </div>
+
+    <div class="kbd-tip">
+      <span>快捷鍵：<kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd> 切換 ｜ <kbd>G</kbd> 總覽 ｜ <kbd>F</kbd> 全螢幕 ｜ <kbd>Home</kbd> 回首頁</span>
+    </div>
+
+    <div class="brand-group">
+      <span style="font-size: 0.75rem; color: var(--text-dim);">進金生能源服務 6692</span>
+    </div>
+  </footer>
+
+  <!-- Overview Modal / Grid Drawer -->
+  <div id="overviewModal" onclick="if(event.target===this)toggleOverview()">
+    <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1300px; margin: 0 auto 1.5rem auto;">
+      <h2 style="font-size: 1.4rem; font-weight: 800; color: #fff;"><i data-lucide="grid" style="display: inline; vertical-align: middle;"></i> 簡報全景導覽選單 (16 張投影片)</h2>
+      <button class="btn-nav" onclick="toggleOverview()"><i data-lucide="x"></i> 關閉選單 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+
+  <script>
+    // Slide Titles and Data
+    const slidesData = [
+      { id: 1, title: "01. 封面與核心提醒", desc: "台糖高雄停車場光電案十大提問 × 4大權利金關鍵" },
+      { id: 2, title: "02. 十題總覽與急迫度矩陣", desc: "4題商業致命 ＋ 6題技術工程解方總盤點" },
+      { id: 3, title: "03. Q1 採購法適用爭點", desc: "非政府採購法之法理依據、爭議小組與仲裁" },
+      { id: 4, title: "04. Q2 登記證與透水鋪面", desc: "高雄自治條例 10% 透水與地下 1m 防水層限制" },
+      { id: 5, title: "05. Q3 建蔽率正名與浪板", desc: "免雜照水平投影覆蓋率正名與 1.5 億浪板代價" },
+      { id: 6, title: "06. Q4 車棚高度堆疊剖面", desc: "貨櫃車 3.8m + 裕度 = 6m 總高，9m 但書路徑" },
+      { id: 7, title: "07. Q5 出流管制免辦策略", desc: "1公頃門檻、既有柏油路面免辦認定與防滯洪池" },
+      { id: 8, title: "08. Q6 綠電賣誰與權利金基數", desc: "轉供 5.5 元 (+57%)、三大陷阱改寫與地板價" },
+      { id: 9, title: "09. Q7 連帶保證替代方案", desc: "民法 §753-1 董監卸任漏洞與 Escrow 專戶保障" },
+      { id: 10, title: "10. Q8 租期錯配與權利金", desc: "9年 vs 20年融資連鎖反應與三大租期方案" },
+      { id: 11, title: "11. Q9 施工車輛安置與營收", desc: "分批安置定性、「事前抵扣」優於「事後索賠」" },
+      { id: 12, title: "12. Q10 161kV 升壓站與電力平台", desc: "明正+大型車=25MW共用、剩餘25-75MW算力平台" },
+      { id: 13, title: "13. 附錄 A 法規速查總覽", desc: "採購法、停車場法、水利法等10大條文重點" },
+      { id: 14, title: "14. 附錄 B 關鍵數字與敏感度", desc: "中厝案 1,390 度實績、浪板/交期成本敏感度" },
+      { id: 15, title: "15. 附錄 C 待確認與進能服支援", desc: "台糖 10 項確認清單 ＋ 進能服 9-10 月技術資源" },
+      { id: 16, title: "16. 結語與進能服承諾", desc: "三大結構性改善、680MW 實績與專案窗口" }
+    ];
+
+    let currentSlide = 1;
+    const totalSlides = slidesData.length;
+
+    function updateSlide() {
+      // Manage slide visibility
+      for (let i = 1; i <= totalSlides; i++) {
+        const el = document.getElementById(`slide-${i}`);
+        if (el) {
+          el.classList.toggle('active', i === currentSlide);
+          if (i === currentSlide) {
+            el.scrollTop = 0;
+          }
+        }
+      }
+
+      // Update progress bar
+      const pct = (currentSlide / totalSlides) * 100;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      // Update bottom counter
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('slideCounterText').textContent = `${pad(currentSlide)} / ${pad(totalSlides)}`;
+
+      // Update buttons state
+      document.getElementById('btnPrev').disabled = (currentSlide === 1);
+      document.getElementById('btnNext').disabled = (currentSlide === totalSlides);
+
+      // Update URL hash
+      history.replaceState(null, '', `#slide-${currentSlide}`);
+    }
+
+    function navigateSlide(delta) {
+      const target = currentSlide + delta;
+      if (target >= 1 && target <= totalSlides) {
+        currentSlide = target;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 1 && index <= totalSlides) {
+        currentSlide = index;
+        updateSlide();
+        const modal = document.getElementById('overviewModal');
+        if (modal.classList.contains('show')) {
+          toggleOverview();
+        }
+      }
+    }
+
+    // Toggle Overview Grid
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      const isShow = modal.classList.toggle('show');
+      if (isShow) {
+        renderOverviewGrid();
+      }
+    }
+
+    function renderOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = slidesData.map(s => `
+        <div class="overview-card ${s.id === currentSlide ? 'active-card' : ''}" onclick="goToSlide(${s.id})">
+          <div class="overview-card-title">${s.title}</div>
+          <div class="overview-card-desc">${s.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // Fullscreen Toggle
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      
+      switch(e.key) {
+        case 'ArrowRight':
+        case 'PageDown':
+        case ' ':
+          e.preventDefault();
+          navigateSlide(1);
+          break;
+        case 'ArrowLeft':
+        case 'PageUp':
+          e.preventDefault();
+          navigateSlide(-1);
+          break;
+        case 'Home':
+          e.preventDefault();
+          goToSlide(1);
+          break;
+        case 'End':
+          e.preventDefault();
+          goToSlide(totalSlides);
+          break;
+        case 'g':
+        case 'G':
+          e.preventDefault();
+          toggleOverview();
+          break;
+        case 'f':
+        case 'F':
+          e.preventDefault();
+          toggleFullScreen();
+          break;
+        case 'Escape':
+          const modal = document.getElementById('overviewModal');
+          if (modal.classList.contains('show')) {
+            toggleOverview();
+          }
+          break;
+      }
+    });
+
+    // Touch swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+    document.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 60) {
+        navigateSlide(1);
+      }
+      if (touchEndX > touchStartX + 60) {
+        navigateSlide(-1);
+      }
+    }
+
+    // Init from URL hash if present
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const hash = location.hash.replace('#slide-', '');
+      const num = parseInt(hash, 10);
+      if (!isNaN(num) && num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+      }
+      updateSlide();
+    });
+  </script>
+</body>
+</html>
